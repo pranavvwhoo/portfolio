@@ -1,26 +1,109 @@
+/* ===== CINEMATIC RESET ===== */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-royal-gold: #FFD700;
+  --color-royal-gold-light: #FFE55C;
+  --color-royal-crimson: #800020;
+  --color-royal-crimson-dark: #4A0012;
+  --color-royal-deep-blue: #0A0A1A;
+  --color-parchment: #F5E6CA;
+  --color-bronze: #CD7F32;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif: "Cinzel", serif;
+  --font-sans: "Inter", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+}
+
+/* Metal Text Gradient */
+.gold-text-metal {
+  background: linear-gradient(to bottom, #FFD700 0%, #FBF5B7 20%, #BF953F 40%, #AA771C 60%, #FCF6BA 80%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0px rgba(0, 0, 0, 0.5));
+}
+
+.fire-text {
+  background: linear-gradient(to bottom, #FFFF00, #FF4500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 5px #FF4500);
+}
+
+/* DIVYASTRA FX: Static Pulse (No Rotation) */
+@keyframes divyaPulse {
+  0% {
+    box-shadow: 0 0 20px #FF4500, 0 0 40px #FFD700;
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow: 0 0 50px #FF4500, 0 0 70px #FFD700;
+    transform: scale(1.02);
+  }
+
+  100% {
+    box-shadow: 0 0 20px #FF4500, 0 0 40px #FFD700;
+    transform: scale(1);
+  }
+}
+
+.divyastra-card {
+  background: radial-gradient(circle at center, #2e1000 0%, #000 100%);
+  border: 2px solid #FFD700;
+  animation: divyaPulse 4s infinite ease-in-out;
+  z-index: 10;
+  /* subtle glow */
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.3);
+}
+
+/* ASTRA CARD (Standard) */
+.astra-card {
+  background: #0A0A0A;
+  border: 1px solid #333;
+  transition: all 0.3s ease;
+}
+
+.astra-card:hover {
+  transform: translateY(-5px);
+  border-color: #FFD700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+/* MONUMENT & SCROLL FX */
+.monument-card,
+.scroll-paper {
+  transition: all 0.5s ease;
 }
